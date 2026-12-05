@@ -6,7 +6,7 @@
   <meta name="description" content="米国債の2年・10年利回りを任意の2日で比較し、米ドルエクスポージャーの検証状況を確認できます。">
   <meta name="theme-color" content="#f7f3ea" media="(prefers-color-scheme: light)">
   <meta name="theme-color" content="#111712" media="(prefers-color-scheme: dark)">
-  <title>finBI — Financial BI</title>
+  <title>finBI | 金融分析</title>
   <link rel="stylesheet" href="./styles.css">
 </head>
 <body>
@@ -14,7 +14,7 @@
     <header class="appbar">
       <div class="brand">
         <strong>finBI</strong>
-        <span>Financial BI</span>
+        <span>金融分析</span>
       </div>
       <nav class="appnav" aria-label="分析画面">
         <a href="./screener.html">ETF比較</a>
@@ -22,16 +22,16 @@
         <a href="#rates-desk">米国債</a>
         <a href="#fx-desk">米ドル比率</a>
       </nav>
-      <span class="publication-state">PUBLIC · READ-ONLY</span>
+      <span class="publication-state">閲覧専用</span>
     </header>
 
     <section class="card screening-entry" aria-labelledby="screening-entry-heading">
       <div>
-        <p class="eyebrow">ETF SCREENING · LOCAL DATA</p>
-        <h2 id="screening-entry-heading">ETFの比較候補を、まとめて絞り込む</h2>
-        <p>CSVを読み込んで、経費率・規模・テーマ・値動きを比較。ブラウザ内で処理し、元データを公開サイトへ保存しません。</p>
+        <p class="eyebrow">ローカルデータ</p>
+        <h2 id="screening-entry-heading">ETFスクリーナー</h2>
+        <p>同一基準日のETFを経費率、参考規模、分類、騰落率で比較。CSVはブラウザ内で処理します。</p>
       </div>
-      <a class="screening-link primary-link" href="./screener.html">ETFスクリーナーを開く</a>
+      <a class="screening-link primary-link" href="./screener.html">ETF比較</a>
     </section>
 
     <section class="live-overview" aria-label="米国債と米ドル比率">
@@ -39,7 +39,7 @@
         <div class="surface-header">
           <div>
             <p class="eyebrow">米国債 · 保存データ</p>
-            <h1 id="rates-heading">米国債の利回りを比べる</h1>
+            <h1 id="rates-heading">米国債利回り</h1>
           </div>
           <div class="kicker">
             <strong id="series-name">データを読み込み中…</strong>
@@ -54,19 +54,19 @@
           <label>終了日
             <select id="end" aria-label="比較の終了日"></select>
           </label>
-          <button class="primary" id="compare" type="button">比べる</button>
+          <button class="primary" id="compare" type="button">比較</button>
         </div>
         <div class="chips rates-presets" id="quick-picks" aria-label="比較する期間"></div>
         <div class="big-answer" aria-live="polite">
           <span class="value" id="headline">—</span>
-          <span class="story" id="story">開始日と終了日を選ぶと、差を計算します。</span>
+          <span class="story" id="story">比較期間を選択してください。</span>
         </div>
 
         <article class="curve-summary" aria-labelledby="curve-brief-heading">
-          <h2 id="curve-brief-heading">2年と10年を比較</h2>
+          <h2 id="curve-brief-heading">10年・2年国債利回り差（2s10s）</h2>
           <div class="big-answer" aria-live="polite">
             <span class="value" id="curve-brief-headline">—</span>
-            <span class="story" id="curve-brief-detail">同じ開始日・終了日で2年債と10年債を比較します。</span>
+            <span class="story" id="curve-brief-detail">同一観測日で比較</span>
           </div>
           <p class="status" id="curve-brief-status" role="status">金利差を読み込み中…</p>
           <p class="source-row">
@@ -84,21 +84,21 @@
         </div>
 
         <div class="surface-actions">
-          <a id="source-link" class="secondary-link" href="#" target="_blank" rel="noreferrer">DGS10一次情報を確認</a>
+          <a id="source-link" class="secondary-link" href="#" target="_blank" rel="noreferrer">出典：FRED DGS10</a>
         </div>
         <p class="status" id="status" role="status">保存データを読み込み中…</p>
       </section>
       <article id="fx-desk" class="card decision-card fx-decision">
         <div class="surface-header">
           <div>
-            <p class="eyebrow">FX · investor2</p>
-            <h2>米ドル比率と追加ヘッジ</h2>
+            <p class="eyebrow">外国為替</p>
+            <h2>米ドルエクスポージャー</h2>
           </div>
           <strong id="fx-overlay-status" class="state-value">—</strong>
         </div>
 
-        <p class="surface-lead">ポートフォリオの米ドル比率とリスクを確認します。</p>
-        <p id="fx-reason" class="decision-reason">canonical outputを読み込み中…</p>
+        <p class="surface-lead">ポートフォリオの米ドルエクスポージャーと為替リスク。</p>
+        <p id="fx-reason" class="decision-reason">データ読み込み中…</p>
 
         <div class="decision-kpis" id="fx-measures" hidden aria-label="米ドル比率">
           <div>
@@ -120,20 +120,20 @@
           <li><a href="https://github.com/KAFKA2306/investor2/issues/252">保有残高の集計状況</a></li>
         </ul>
         <div class="surface-actions">
-          <a class="primary-link" href="#fx-details" hidden>米ドル比率の根拠</a>
+          <a class="primary-link" href="#fx-details" hidden>エクスポージャーの内訳</a>
           <a class="secondary-link" href="#rates-desk">米国債を比較</a>
         </div>
 
         <div class="surface-footer">
-          <p class="status" id="fx-status" role="status">investor2 FX overlayを読み込み中…</p>
-          <p class="schema-line">Schema <strong id="fx-schema">—</strong></p>
+          <p class="status" id="fx-status" role="status">データ読み込み中…</p>
+          <p class="schema-line">データ仕様 <strong id="fx-schema">—</strong></p>
         </div>
 
         <details class="source-drawer">
-          <summary>FXのデータと検証条件</summary>
+          <summary>為替データの出典・算定方法</summary>
           <p class="source-row">
-            <a href="https://github.com/KAFKA2306/investor2/blob/main/docs/specs/fx_overlay_contract.md" target="_blank" rel="noreferrer">investor2 USD exposure overlay の仕様</a>
-            · <a href="https://kafka2306.github.io/investor2/artifacts/api/v1/portfolio/fx-overlay.json" target="_blank" rel="noreferrer">取得元のJSON</a>
+            <a href="https://github.com/KAFKA2306/investor2/blob/main/docs/specs/fx_overlay_contract.md" target="_blank" rel="noreferrer">米ドルエクスポージャーの算定仕様</a>
+            · <a href="https://kafka2306.github.io/investor2/artifacts/api/v1/portfolio/fx-overlay.json" target="_blank" rel="noreferrer">算定結果（JSON）</a>
             · <a href="https://github.com/KAFKA2306/investor2/issues/251" target="_blank" rel="noreferrer">日次スワップ履歴</a>
             · <a href="https://github.com/KAFKA2306/investor2/issues/252" target="_blank" rel="noreferrer">保有残高の反映</a>
           </p>
@@ -146,8 +146,8 @@
       <aside class="card rates-evidence" aria-labelledby="trust-heading">
         <div class="evidence-heading">
           <div>
-            <p class="eyebrow">Evidence</p>
-            <h2 id="trust-heading">この数字はどこから？</h2>
+            <p class="eyebrow">FRED</p>
+            <h2 id="trust-heading">出典・観測条件</h2>
           </div>
         </div>
         <dl class="meta" id="metadata"></dl>
@@ -157,60 +157,60 @@
     <section id="fx-details" class="detail-section" aria-labelledby="fx-details-heading" hidden>
       <div class="section-heading">
         <div>
-          <h2 id="fx-details-heading">米ドル比率とリスクの内訳</h2>
+          <h2 id="fx-details-heading">米ドルエクスポージャーとリスク指標</h2>
         </div>
-        <p class="section-lead">primary decisionの後に、exposure / margin / OOS risk-returnを確認します。</p>
+        <p class="section-lead">エクスポージャー、証拠金、アウト・オブ・サンプル期間のリスク・リターン。</p>
       </div>
 
-      <section class="dashboard fx-dashboard" aria-label="investor2 FX overlay details">
+      <section class="dashboard fx-dashboard" aria-label="為替エクスポージャーとリスク指標">
         <article class="card fx-card">
-          <p class="eyebrow">Exposure / Margin</p>
-          <h3>ポートフォリオ全体のUSD exposure</h3>
+          <p class="eyebrow">エクスポージャー・証拠金</p>
+          <h3>米ドルエクスポージャー</h3>
           <dl class="metric-list">
-            <div><dt>current USD exposure</dt><dd id="fx-current-exposure-detail">—</dd></div>
-            <div><dt>recommended incremental USD</dt><dd id="fx-incremental-exposure-detail">—</dd></div>
-            <div><dt>hedge ratio</dt><dd id="fx-hedge-ratio">—</dd></div>
-            <div><dt>margin requirement</dt><dd id="fx-margin-requirement">—</dd></div>
-            <div><dt>liquidation headroom</dt><dd id="fx-liquidation-headroom">—</dd></div>
+            <div><dt>現行米ドルエクスポージャー</dt><dd id="fx-current-exposure-detail">—</dd></div>
+            <div><dt>推奨追加米ドルエクスポージャー</dt><dd id="fx-incremental-exposure-detail">—</dd></div>
+            <div><dt>ヘッジ比率</dt><dd id="fx-hedge-ratio">—</dd></div>
+            <div><dt>必要証拠金率</dt><dd id="fx-margin-requirement">—</dd></div>
+            <div><dt>強制決済までの余裕率</dt><dd id="fx-liquidation-headroom">—</dd></div>
           </dl>
         </article>
 
         <article class="card fx-card">
-          <p class="eyebrow">OOS Risk / Return</p>
-          <h3>正準overlayのOOS指標</h3>
+          <p class="eyebrow">アウト・オブ・サンプル</p>
+          <h3>リスク・リターン指標</h3>
           <dl class="metric-list">
-            <div><dt>CAGR</dt><dd id="fx-cagr">—</dd></div>
-            <div><dt>annualized volatility</dt><dd id="fx-volatility">—</dd></div>
-            <div><dt>Sharpe</dt><dd id="fx-sharpe">—</dd></div>
-            <div><dt>max drawdown</dt><dd id="fx-max-drawdown">—</dd></div>
-            <div><dt>expected shortfall 95</dt><dd id="fx-expected-shortfall">—</dd></div>
-            <div><dt>turnover</dt><dd id="fx-turnover">—</dd></div>
+            <div><dt>年平均成長率（CAGR）</dt><dd id="fx-cagr">—</dd></div>
+            <div><dt>年率ボラティリティ</dt><dd id="fx-volatility">—</dd></div>
+            <div><dt>シャープレシオ</dt><dd id="fx-sharpe">—</dd></div>
+            <div><dt>最大ドローダウン</dt><dd id="fx-max-drawdown">—</dd></div>
+            <div><dt>期待ショートフォール（95%）</dt><dd id="fx-expected-shortfall">—</dd></div>
+            <div><dt>売買回転率</dt><dd id="fx-turnover">—</dd></div>
           </dl>
         </article>
       </section>
     </section>
 
     <details class="utility-drawer">
-      <summary>画面の探し方と計算方法</summary>
+      <summary>分析項目・算定方法</summary>
       <section class="utility-content">
         <section class="ask-panel" aria-labelledby="ask-heading">
           <div>
-            <p class="eyebrow">View Finder</p>
-            <h3 id="ask-heading">分析画面を探す</h3>
-            <p class="section-lead">米国債利回りと米ドル比率の画面を探せます。</p>
+            <p class="eyebrow">分析項目</p>
+            <h3 id="ask-heading">分析項目検索</h3>
+            <p class="section-lead">米国債利回り・米ドルエクスポージャー</p>
           </div>
           <div class="ask-row">
-            <label for="question-query">金融の論点
+            <label for="question-query">検索語
               <input id="question-query" type="search" placeholder="例: 2年と10年の利回り" autocomplete="off">
             </label>
-            <button class="primary" id="question-route" type="button">見るべきBIを探す</button>
+            <button class="primary" id="question-route" type="button">検索</button>
           </div>
           <div class="chips" id="question-examples" aria-label="質問例"></div>
-          <div class="question-results" id="question-results" role="status" aria-live="polite">BIカタログを読み込み中…</div>
+          <div class="question-results" id="question-results" role="status" aria-live="polite">分析項目読み込み中…</div>
         </section>
         <div class="implementation-note">
-          <p>Rates比較はPyodide Web Workerがrepositoryの <code>code/static_bi.py</code> をブラウザ内で実行します。1 bp = 0.01 percentage pointです。</p>
-          <p>FXは <code>investor2.fx-overlay.v1</code> のread-only表示で、finBIにportfolio / carry / leverage / stress計算を持ちません。</p>
+          <p>国債利回りの変化幅はブラウザ内で算定します。1 bp = 0.01パーセントポイント。</p>
+          <p>為替指標は investor2 の算定結果（<code>investor2.fx-overlay.v1</code>）を再計算せず表示します。</p>
         </div>
       </section>
     </details>
