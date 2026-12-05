@@ -71,7 +71,7 @@ This repository and its Pages surface are public.
 
 ## Presentation vocabulary
 
-Use [Kafstyler didactization](https://github.com/KAFKA2306/kafstyler/blob/main/skills/didactization/SKILL.md#原意を守る推敲) for every user-facing term, including headings, navigation, filters, table and chart labels, controls, status, errors and help. For ETF screening, use [BlackRock Japan's product list](https://www.blackrock.com/jp/individual/ja/products/products-list) as the reference for established Japanese financial terminology. Keep the source definition of each metric: do not call an undefined size net assets or an unspecified return total return. Keep CSV headers, IDs and upstream contracts separate from presentation vocabulary. Remove decorative or duplicate wording rather than replacing it with new jargon.
+Apply [fin-styler](https://github.com/KAFKA2306/kafstyler/blob/main/skills/didactization/references/fin-styler.md) as the financial presentation authority. Across all views, including ETF, rates and FX, use the source's established financial terms or their usual translations for every heading, label, control, status, error, help text, table and chart. Apply the PL/BS/CF table and exhibit contract specifically to financial statement analysis; choose metric-appropriate charts for other views. Keep the source definition of each metric: do not call an undefined size net assets or an unspecified return total return. Keep CSV headers, IDs and upstream contracts separate from presentation vocabulary. Remove decorative or duplicate wording rather than replacing it with new jargon.
 
 ## Financial correctness
 
