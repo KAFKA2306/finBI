@@ -406,7 +406,9 @@ def run_viewport(width, height, canonical):
 
         # Public ETF screen: real CSV input -> filter -> comparison, no private data.
         driver.get(f"{URL.rstrip('/')}/screener.html")
-        wait_text(driver, "#screen-title", lambda v: "大量のETF" in v)
+        WebDriverWait(driver, 20).until(
+            lambda d: d.find_element(By.CSS_SELECTOR, "#data-file").is_enabled()
+        )
         with tempfile.NamedTemporaryFile(
             mode="w", encoding="utf-8", suffix=".csv", delete=False
         ) as fixture:
