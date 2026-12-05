@@ -54,7 +54,7 @@ function draw(m,unit,target){
  if(m.type==="BS"){
   const xs=["0","1","2","3"];
   layout.barmode="relative";layout.showlegend=true;layout.legend={orientation:"h"};
-  layout.xaxis={...layout.xaxis,tickmode:"array",tickvals:xs,ticktext:[esc(m.periods[1])+"<br>資産",esc(m.periods[1])+"<br>負債・資本",esc(m.periods[0])+"<br>資産",esc(m.periods[0])+"<br>負債・資本"],tickangle:0};
+  layout.xaxis={...layout.xaxis,categoryorder:"array",categoryarray:xs,tickmode:"array",tickvals:xs,ticktext:[esc(m.periods[1])+"<br>資産",esc(m.periods[1])+"<br>負債・資本",esc(m.periods[0])+"<br>資産",esc(m.periods[0])+"<br>負債・資本"],tickangle:0};
   const colors={assets:"primary",liabilities:"accent",equity:"success",mezzanine:"warning",difference:"muted-foreground"};
   const bar=(r,x)=>({type:"bar",name:esc(r.label),x,y:[r.values[1],r.values[0]],marker:{color:c(colors[r.role]),line:{color:c("foreground"),width:0.5}},text:[format(r.values[1]),format(r.values[0])],textposition:"auto",hovertemplate:"%{y:,.0f}<extra>%{fullData.name}</extra>"});
   data=[bar(m.assets,["0","2"]),...m.parts.map(r=>bar(r,["1","3"]))];
