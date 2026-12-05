@@ -13,6 +13,8 @@ canonical data / analytics
   -> source / as-of / status
 ```
 
+[財務3表のMarkdownビュー](https://kafka2306.github.io/finBI/statements.html)：[fin-styler](https://github.com/KAFKA2306/kafstyler/blob/main/skills/didactization/references/fin-styler.md)の表をブラウザ内で読み込み、3図を自動描画する。入力は外部に送信しない。依存はMarked 18.4.0、DOMPurify 3.5.1、Plotly.js finance 4.3.1。
+
 ## Current views
 
 | View | State | Authority |
