@@ -1,0 +1,18 @@
+<!doctype html>
+<html lang="ja"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src data: blob:; font-src 'self'; connect-src 'none'; base-uri 'none'; form-action 'none'">
+<title>finBI | 財務3表</title>
+<link rel="stylesheet" href="./styles.css">
+<link rel="stylesheet" href="./statements.css">
+<script defer src="./vendor/marked.umd.js"></script>
+<script defer src="./vendor/purify.min.js"></script>
+<script defer src="./statements.js"></script>
+</head><body><main class="shell">
+<header class="appbar"><div class="brand"><strong>finBI</strong></div><nav class="appnav" aria-label="分析画面"><a href="./index.html">ホーム</a><a href="./statements.html" aria-current="page">財務3表</a></nav></header>
+<section class="card decision-card statement-input"><h1>財務3表</h1>
+<label for="statement-file">Markdownファイル</label><input type="file" id="statement-file" accept=".md,.markdown,text/markdown,text/plain">
+<label for="statement-input">Markdown</label><textarea id="statement-input" rows="6"></textarea>
+<button type="button" id="statement-show">表示</button>
+<p id="statement-status" role="status"></p></section><article id="statement-output"></article>
+</main></body></html>
