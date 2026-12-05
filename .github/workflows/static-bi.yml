@@ -80,9 +80,9 @@ jobs:
           server_pid=$!
           trap 'kill "$server_pid" 2>/dev/null || true' EXIT
           sleep 1
-          curl --fail --silent http://127.0.0.1:8123/ | grep -q 'Financial BI'
-          curl --fail --silent http://127.0.0.1:8123/ | grep -q 'USD exposure overlay'
-          curl --fail --silent http://127.0.0.1:8123/ | grep -q '2年と10年を'
+          curl --fail --silent http://127.0.0.1:8123/ | grep -q 'class="appnav"'
+          curl --fail --silent http://127.0.0.1:8123/ | grep -q 'id="fx-overlay-status"'
+          curl --fail --silent http://127.0.0.1:8123/ | grep -q 'id="curve-brief-heading"'
           curl --fail --silent http://127.0.0.1:8123/screener.html | grep -q 'ETFスクリーナー'
           curl --fail --silent http://127.0.0.1:8123/screener.js | grep -q 'readEtfCsv'
           curl --fail --silent http://127.0.0.1:8123/screener-core.mjs | grep -q '20,000銘柄'
