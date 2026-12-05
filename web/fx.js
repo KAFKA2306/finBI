@@ -68,13 +68,13 @@ function clearCanonicalMetrics() {
 
 function validateOverlay(result) {
   if (!result || result.schema_version !== FX_OVERLAY_SCHEMA) {
-    throw new Error("unsupported canonical FX overlay schema");
+    throw new Error("未対応の為替データ仕様");
   }
   if (!new Set(["VERIFIED", "TEST_ONLY", "UNVERIFIED"]).has(result.status)) {
-    throw new Error("unsupported canonical FX overlay status");
+    throw new Error("未対応のデータ状態");
   }
   if (result.status === "UNVERIFIED" && !result.reason) {
-    throw new Error("UNVERIFIED canonical output requires a reason");
+    throw new Error("未検証の算定結果には理由が必要です");
   }
 }
 
@@ -103,8 +103,8 @@ function renderVerified(result) {
   setText(
     "#fx-reason",
     result.status === "TEST_ONLY"
-      ? "Canonical calculation completed with test-fixture evidence. Production recommendation is not verified."
-      : "Canonical investor2 output is verified. finBI is displaying it without recalculation.",
+      ? "試験データによる算定結果。実データによる推奨値は未検証。"
+      : "investor2の検証済み算定結果を表示しています。",
   );
 }
 
@@ -121,20 +121,20 @@ function renderOverlay(result) {
     renderVerified(result);
   }
 
-  status.textContent = `${result.status} · read-only investor2 output · finBI calculation authorityなし`;
+  status.textContent = `${result.status} · 出典：investor2（再計算なし）`;
 }
 
 async function initFx() {
   try {
     const response = await fetch(FX_OVERLAY_URL, { cache: "no-store" });
-    if (!response.ok) throw new Error(`canonical output fetch failed: ${response.status}`);
+    if (!response.ok) throw new Error(`算定結果の取得エラー: ${response.status}`);
     renderOverlay(await response.json());
   } catch (error) {
     clearCanonicalMetrics();
     setText("#fx-overlay-status", "UNVERIFIED");
     setDecisionActions("FETCH_ERROR");
-    setText("#fx-reason", `Canonical outputを読み込めません: ${error.message}`);
-    status.textContent = "UNVERIFIED · fail closed";
+    setText("#fx-reason", `算定結果の読み込みエラー: ${error.message}`);
+    status.textContent = "UNVERIFIED · 算定結果なし";
   }
 }
 
