@@ -219,10 +219,9 @@ def assert_fx_view(driver, canonical):
     assert any("/issues/252" in href for href in links), links
 
 
-
 def assert_statements_view(driver):
     driver.get(f"{URL.rstrip('/')}/statements.html")
-    markdown = """Sample｜2026 Q3｜連結｜US GAAP｜百万ドル
+    markdown = """Sample\uff5c2026 Q3\uff5c連結\uff5cUS GAAP\uff5c百万ドル
 
 | 項目 | 2026-01-01〜09-30 | 2025-01-01〜09-30 |
 | :--- | ---: | ---: |
@@ -251,9 +250,7 @@ def assert_statements_view(driver):
     ) as fixture:
         fixture.write(markdown)
         fixture.flush()
-        driver.find_element(By.CSS_SELECTOR, "#statement-file").send_keys(
-            fixture.name
-        )
+        driver.find_element(By.CSS_SELECTOR, "#statement-file").send_keys(fixture.name)
         wait_text(driver, "#statement-status", lambda v: v == "3図")
         charts = driver.find_elements(By.CSS_SELECTOR, ".statement-chart")
         assert len(charts) == 3
@@ -263,7 +260,7 @@ def assert_statements_view(driver):
                 chart,
             )
             WebDriverWait(driver, 30).until(
-                lambda _: chart.find_elements(By.CSS_SELECTOR, ".main-svg")
+                lambda _, chart=chart: chart.find_elements(By.CSS_SELECTOR, ".main-svg")
             )
         figures = driver.execute_script(
             """
@@ -276,14 +273,12 @@ def assert_statements_view(driver):
         )
         assert all(figure["paths"] > 0 for figure in figures), figures
         assert figures[0]["traces"][0]["type"] == "waterfall", figures
-        assert figures[0]["traces"][0]["text"] == [
-            "100", "-70", "-5", "25"
-        ], figures
+        assert figures[0]["traces"][0]["text"] == ["100", "-70", "-5", "25"], figures
         assert figures[1]["mode"] == "relative", figures
         assert figures[1]["traces"][2]["y"] == [10, -20], figures
-        assert figures[2]["traces"][0]["text"] == [
-            "10", "20", "-5", "1", "-1", "25"
-        ], figures
+        assert figures[2]["traces"][0]["text"] == ["10", "20", "-5", "1", "-1", "25"], (
+            figures
+        )
         assert not driver.execute_script(
             "return document.documentElement.scrollWidth > "
             "document.documentElement.clientWidth;"
