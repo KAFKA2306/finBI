@@ -141,7 +141,7 @@ class PublicContractTest(unittest.TestCase):
             "`${prefix} ${formatDate(startDate)} → ${formatDate(endDate)}`", app
         )
         self.assertIn("percentage point", app)
-        self.assertRegex(html, r"1 bp = 0\.01 (?:percentage point|パーセントポイント)")
+        self.assertRegex(html, r"1 bp = 0\.01\s*(?:percentage point|パーセントポイント)")
 
     def test_controls_do_not_override_44px_minimum(self):
         css = (ROOT / "web" / "styles.css").read_text(encoding="utf-8")
