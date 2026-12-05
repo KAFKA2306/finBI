@@ -35,8 +35,7 @@ class PrimaryReadingPathTest(unittest.TestCase):
         ]
         positions = [html.index(marker) for marker in markers]
         self.assertEqual(positions, sorted(positions))
-        self.assertIn("米ドル比率と追加ヘッジ", html)
-        self.assertIn("米ドル比率の根拠", html)
+        self.assertIn('href="#fx-details"', html)
 
 
 if __name__ == "__main__":
