@@ -69,6 +69,10 @@ This repository and its Pages surface are public.
 - Private portfolio/account/tax BI must obtain data from local or connected private sources at runtime or in a private execution environment.
 - Public and private modes may share schemas, metric contracts, and view contracts, but not raw private data.
 
+## Presentation vocabulary
+
+Use [Kafstyler didactization](https://github.com/KAFKA2306/kafstyler/blob/main/skills/didactization/SKILL.md#原意を守る推敲) for every user-facing term, including headings, navigation, filters, table and chart labels, controls, status, errors and help. For ETF screening, use [BlackRock Japan's product list](https://www.blackrock.com/jp/individual/ja/products/products-list) as the reference for established Japanese financial terminology. Keep the source definition of each metric: do not call an undefined size net assets or an unspecified return total return. Keep CSV headers, IDs and upstream contracts separate from presentation vocabulary. Remove decorative or duplicate wording rather than replacing it with new jargon.
+
 ## Financial correctness
 
 - Never silently mix daily executable mechanics, monthly averages, quarterly proxies, or different observation windows.
