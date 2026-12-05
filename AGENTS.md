@@ -2,15 +2,7 @@
 
 ## Mission
 
-Own the **financial BI layer** for this repository.
-
-finBI is not an Issue tracker, research agent, workflow engine, trading engine, or second primary-source warehouse. Its job is to expose decision-relevant financial information as reproducible BI:
-
-`canonical data -> validated metrics -> comparison/scenario -> chart/table/KPI -> provenance`
-
-Financial GitHub Issues are requirement sources for deciding which BI metrics and views matter. Issue state, task state, completion criteria, and issue bodies are not finBI product data and must not be duplicated into a second Issue-management system.
-
-The current two-date Treasury comparison remains supported as one `Rates` BI view rather than the product mission.
+[MISSION.md](MISSION.md) is the source of the product purpose and success conditions. Apply [Kafstyler](https://github.com/KAFKA2306/kafstyler/blob/main/AGENTS.md) for common work rules. Financial Issues identify decision needs, not product data. This file defines finBI-specific implementation and data contracts.
 
 ## BI scope
 
