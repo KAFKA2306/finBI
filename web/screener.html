@@ -16,6 +16,7 @@
       <div class="brand"><a href="./index.html" class="brand-home">finBI</a><span>金融分析</span></div>
       <nav class="appnav" aria-label="分析画面">
         <a href="./screener.html" aria-current="page">ETF比較</a>
+        <a href="./statements.html">財務3表</a>
         <a href="./index.html#rates-desk">米国債</a>
         <a href="./index.html#fx-desk">米ドル比率</a>
       </nav>
@@ -62,7 +63,7 @@
               <input id="min-size" type="number" min="0" step="100" placeholder="指定なし">
             </label>
           </div>
-          <label class="check-line" for="long-only"><input id="long-only" type="checkbox" checked>レバレッジ型・インバース型を除外</label>
+          <label class="check-line" for="long-only"><input id="long-only" type="checkbox">通常型（L）のみ（形態未記載を除外）</label>
           <label class="check-line" for="drawdown"><input id="drawdown" type="checkbox">1か月騰落率 −10%以下</label>
           <div class="preset-block">
             <h3>検索条件のプリセット</h3>
@@ -91,9 +92,9 @@
               <div id="sector-chart" class="sector-chart" role="img" aria-label="検索結果の分類別銘柄数">CSV未読み込み</div>
             </article>
             <article class="card insight-card">
-              <div class="insight-heading"><div><p class="eyebrow">03</p><h2>経費率・1か月騰落率</h2></div><span>各点＝1銘柄</span></div>
+              <div class="insight-heading"><div><p class="eyebrow">03</p><h2>経費率・1か月騰落率</h2></div><span id="scatter-count">—</span></div>
               <svg id="fee-chart" viewBox="0 0 480 210" role="img" aria-label="経費率と1か月騰落率の散布図"><title>経費率と1か月騰落率</title></svg>
-              <p class="chart-explain">横軸：経費率（%）／縦軸：1か月騰落率（%）。欠損値を除外。</p>
+              <p class="chart-explain">横軸：経費率（%）／縦軸：1か月騰落率（%）。欠損値を除外。500点を超える場合は間引いて表示。</p>
             </article>
           </section>
 

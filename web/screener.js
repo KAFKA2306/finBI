@@ -22,11 +22,13 @@ function categoryOptions() {
 }
 function resetFilters(update=true) {
   $('search').value=''; $('sector').value=''; $('max-fee').value=''; $('min-size').value='';
-  $('long-only').checked=true; $('drawdown').checked=false; $('sort').value='size';
+  $('long-only').checked=false; $('drawdown').checked=false; $('sort').value='size';
   if(update) render();
 }
 function applyPreset(key) {
+  const longOnly=$('long-only').checked;
   resetFilters(false);
+  $('long-only').checked=longOnly;
   if (key === 'lowfee') $('max-fee').value='0.2';
   if (key === 'infra') {
     const match=[...$('sector').options].find(x=>/公益|インフラ|電力|utilities|infrastructure/i.test(x.value));
@@ -72,8 +74,10 @@ function drawSectors() {
 function drawScatter() {
   const el=$('fee-chart');el.replaceChildren(svg('title',{},'経費率と1か月騰落率'));
   const values=state.visible.filter(r=>r.fee!==null&&r.m1!==null);
+  $('scatter-count').textContent='—';
   if(!values.length) {el.append(svg('text',{x:20,y:100,fill:'currentColor','font-size':13},'該当データなし'));return;}
   const sample=values.length<=500?values:values.filter((_,i)=>i % Math.ceil(values.length/500)===0);
+  $('scatter-count').textContent=`${sample.length.toLocaleString('ja-JP')} / ${values.length.toLocaleString('ja-JP')} 銘柄`;
   const W=480,H=210, p={left:48,right:20,top:18,bottom:28};
   const loX=0,hiX=Math.max(...values.map(x=>x.fee),.1);
   const rawY=values.map(x=>x.m1),loY=Math.min(0,...rawY),hiY=Math.max(0,...rawY);

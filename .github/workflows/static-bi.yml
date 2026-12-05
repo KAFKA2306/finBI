@@ -63,8 +63,8 @@ jobs:
 
       - name: Build public root
         run: |
-          mkdir -p site/data/snapshots site/data/questions site/code site/kafka-design
-          cp web/index.html web/app.js web/fx.js web/fx.css web/question-router.js web/worker.mjs web/styles.css web/screener.html web/screener.css web/screener.js web/screener-core.mjs web/statements.html web/statements.js web/statements.css site/
+          mkdir -p site/data/snapshots site/code site/kafka-design
+          cp web/index.html web/app.js web/fx.js web/fx.css web/worker.mjs web/styles.css web/screener.html web/screener.css web/screener.js web/screener-core.mjs web/statements.html web/statements.js web/statements.css site/
           mkdir -p site/vendor
           curl --fail --silent --show-error --location 'https://cdn.jsdelivr.net/npm/marked@18.4.0/lib/marked.umd.js' -o site/vendor/marked.umd.js
           curl --fail --silent --show-error --location 'https://cdn.jsdelivr.net/npm/dompurify@3.5.1/dist/purify.min.js' -o site/vendor/purify.min.js
@@ -72,7 +72,6 @@ jobs:
           sed 's#".kafka-design/#"kafka-design/#g' web/design-tokens.css > site/design-tokens.css
           cp web/.kafka-design/*.css site/kafka-design/
           cp data/snapshots/*.json site/data/snapshots/
-          cp data/questions/*.json site/data/questions/
           cp code/static_bi.py site/code/
 
       - name: Smoke-test public routes
@@ -101,9 +100,6 @@ jobs:
           curl --fail --silent http://127.0.0.1:8123/fx.css | grep -q -- '--k-dimension-table-row'
           curl --fail --silent http://127.0.0.1:8123/fx.js | grep -q 'https://kafka2306.github.io/investor2/artifacts/api/v1/portfolio/fx-overlay.json'
           ! curl --fail --silent http://127.0.0.1:8123/fx.js | grep -q './data/snapshots/investor2-fx-overlay.json'
-          curl --fail --silent http://127.0.0.1:8123/question-router.js >/dev/null
-          curl --fail --silent http://127.0.0.1:8123/data/questions/catalog.v1.json | grep -q 'finbi.question-catalog.v1'
-          ! curl --fail --silent http://127.0.0.1:8123/data/questions/router.v1.json >/dev/null
           curl --fail --silent http://127.0.0.1:8123/data/snapshots/fred-dgs10-2026-07-20_2026-07-23.json >/dev/null
           curl --fail --silent http://127.0.0.1:8123/data/snapshots/fred-dgs2-2026-07-20_2026-07-23.json >/dev/null
           curl --fail --silent http://127.0.0.1:8123/code/static_bi.py | grep -q 'compare_curve_json'
@@ -152,8 +148,8 @@ jobs:
       - name: Build Pages artifact
         if: steps.pages.outputs.enabled == 'true'
         run: |
-          mkdir -p site/data/snapshots site/data/questions site/code site/kafka-design
-          cp web/index.html web/app.js web/fx.js web/fx.css web/question-router.js web/worker.mjs web/styles.css web/screener.html web/screener.css web/screener.js web/screener-core.mjs web/statements.html web/statements.js web/statements.css site/
+          mkdir -p site/data/snapshots site/code site/kafka-design
+          cp web/index.html web/app.js web/fx.js web/fx.css web/worker.mjs web/styles.css web/screener.html web/screener.css web/screener.js web/screener-core.mjs web/statements.html web/statements.js web/statements.css site/
           mkdir -p site/vendor
           curl --fail --silent --show-error --location 'https://cdn.jsdelivr.net/npm/marked@18.4.0/lib/marked.umd.js' -o site/vendor/marked.umd.js
           curl --fail --silent --show-error --location 'https://cdn.jsdelivr.net/npm/dompurify@3.5.1/dist/purify.min.js' -o site/vendor/purify.min.js
@@ -161,7 +157,6 @@ jobs:
           sed 's#".kafka-design/#"kafka-design/#g' web/design-tokens.css > site/design-tokens.css
           cp web/.kafka-design/*.css site/kafka-design/
           cp data/snapshots/*.json site/data/snapshots/
-          cp data/questions/*.json site/data/questions/
           cp code/static_bi.py site/code/
 
       - name: Configure Pages

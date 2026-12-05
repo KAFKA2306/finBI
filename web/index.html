@@ -191,23 +191,8 @@
     </section>
 
     <details class="utility-drawer">
-      <summary>分析項目・算定方法</summary>
+      <summary>算定方法</summary>
       <section class="utility-content">
-        <section class="ask-panel" aria-labelledby="ask-heading">
-          <div>
-            <p class="eyebrow">分析項目</p>
-            <h3 id="ask-heading">分析項目検索</h3>
-            <p class="section-lead">米国債利回り・米ドルエクスポージャー</p>
-          </div>
-          <div class="ask-row">
-            <label for="question-query">検索語
-              <input id="question-query" type="search" placeholder="例: 2年と10年の利回り" autocomplete="off">
-            </label>
-            <button class="primary" id="question-route" type="button">検索</button>
-          </div>
-          <div class="chips" id="question-examples" aria-label="質問例"></div>
-          <div class="question-results" id="question-results" role="status" aria-live="polite">分析項目読み込み中…</div>
-        </section>
         <div class="implementation-note">
           <p>国債利回りの変化幅はブラウザ内で算定します。1 bp = 0.01パーセントポイント。</p>
           <p>為替指標は investor2 の算定結果（<code>investor2.fx-overlay.v1</code>）を再計算せず表示します。</p>
@@ -216,7 +201,6 @@
     </details>
   </main>
 
-  <script src="./question-router.js" defer></script>
   <script type="module" src="./fx.js"></script>
   <script type="module" src="./app.js"></script>
 </body>

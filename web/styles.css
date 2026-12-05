@@ -603,79 +603,6 @@ input {
   padding-top: var(--k-dimension-space3);
 }
 
-.ask-panel {
-  display: grid;
-  grid-template-columns: minmax(220px, 0.75fr) minmax(0, 1.25fr);
-  gap: var(--k-dimension-space3);
-}
-
-.ask-panel > div:first-child {
-  display: grid;
-  align-content: start;
-  gap: var(--k-dimension-space1);
-}
-
-.ask-panel .section-lead {
-  margin: 0;
-}
-
-.ask-row {
-  display: grid;
-  grid-template-columns: minmax(0, 1fr) auto;
-  gap: var(--k-dimension-space2);
-  align-items: end;
-}
-
-.question-results {
-  grid-column: 2;
-  display: grid;
-  gap: var(--k-dimension-space1);
-  min-height: 1.4em;
-  color: var(--muted);
-  font-size: var(--k-font-size-small);
-}
-
-.route-result {
-  display: grid;
-  gap: var(--k-dimension-space1);
-  border: 1px solid var(--line);
-  border-radius: var(--k-dimension-radius);
-  background: var(--surface);
-  padding: var(--k-dimension-space2);
-}
-
-.route-result p {
-  margin: 0;
-  color: var(--muted);
-  font-size: 11px;
-}
-
-.route-result-top {
-  display: flex;
-  flex-wrap: wrap;
-  gap: var(--k-dimension-space2);
-}
-
-.route-badge,
-.route-desk,
-.route-state {
-  font-size: 9px;
-  font-weight: 800;
-  letter-spacing: 0.04em;
-  text-transform: uppercase;
-}
-
-.route-badge {
-  background: var(--accent);
-  color: var(--surface);
-  padding: 2px 5px;
-}
-
-.route-desk,
-.route-state {
-  color: var(--muted);
-}
-
 .implementation-note p {
   margin: 0;
 }
@@ -696,13 +623,8 @@ code {
   .live-overview,
   .support-grid,
   .dashboard,
-  .section-heading,
-  .ask-panel {
+  .section-heading {
     grid-template-columns: 1fr;
-  }
-
-  .question-results {
-    grid-column: 1;
   }
 
   .rates-decision {
@@ -791,10 +713,6 @@ code {
 
   .meta {
     grid-template-columns: 1fr 1fr;
-  }
-
-  .ask-row {
-    grid-template-columns: 1fr;
   }
 }
 
