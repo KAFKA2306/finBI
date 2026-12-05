@@ -215,7 +215,7 @@ function setBusy(value) {
   for (const control of [start, end, compareButton, ...quickPicks.querySelectorAll("button")]) {
     control.disabled = value;
   }
-  compareButton.textContent = value ? "計算中…" : "比べる";
+  compareButton.textContent = value ? "計算中…" : "比較";
 }
 
 function runComparison() {
@@ -226,7 +226,7 @@ function runComparison() {
   }
   setBusy(true);
   status.textContent = "比較を計算しています…";
-  curveBriefStatus.textContent = "2s10sを計算しています…";
+  curveBriefStatus.textContent = "10年・2年国債利回り差を算定中…";
   renderChart();
   worker.postMessage({
     snapshot,
@@ -258,7 +258,7 @@ worker.addEventListener("message", (event) => {
     curveBriefHeadline.textContent = "—";
     curveBriefDetail.textContent = "";
     headline.textContent = "—";
-    story.textContent = "snapshotと比較条件を確認してください。";
+    story.textContent = "観測データと比較期間を確認してください。";
     return;
   }
 
@@ -270,7 +270,7 @@ worker.addEventListener("message", (event) => {
   const pointSign = out.delta > 0 ? "+" : "";
   const pointText = out.basis_points === null ? "" : ` 差は${pointSign}${formatNumber(out.delta)} percentage point = ${sign}${formatNumber(out.basis_points)} bpです。`;
   story.textContent = `${formatDate(out.start_date)} ${formatNumber(out.start_value)}% → ${formatDate(out.end_date)} ${formatNumber(out.end_value)}%。${pointText}${out.calendar_days}暦日の比較です。`;
-  status.textContent = `比較完了 · snapshot取得 ${out.retrieved_at}`;
+  status.textContent = `比較完了 · データ取得時刻 ${out.retrieved_at}`;
 
   const brief = event.data.brief;
   const shape = brief.curve_shape === "FLATTENED" ? "フラット化" : brief.curve_shape === "STEEPENED" ? "スティープ化" : "横ばい";
@@ -283,7 +283,7 @@ worker.addEventListener("message", (event) => {
 worker.addEventListener("error", (event) => {
   setBusy(false);
   status.textContent = `計算処理を起動できません: ${event.message}`;
-  curveBriefStatus.textContent = `2s10s workerを起動できません: ${event.message}`;
+  curveBriefStatus.textContent = `国債利回り差の算定処理を起動できません: ${event.message}`;
 });
 
 compareButton.addEventListener("click", () => {
@@ -350,6 +350,6 @@ async function init() {
 init().catch((error) => {
   setBusy(false);
   status.textContent = `初期化失敗: ${error.message}`;
-  curveBriefStatus.textContent = `2s10s初期化失敗: ${error.message}`;
-  seriesName.textContent = "snapshotを読み込めませんでした";
+  curveBriefStatus.textContent = `国債利回り差の読み込みエラー: ${error.message}`;
+  seriesName.textContent = "観測データ読み込みエラー";
 });
