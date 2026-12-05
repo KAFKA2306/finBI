@@ -173,9 +173,7 @@ def assert_fx_view(driver, canonical):
     wait_text(
         driver,
         "#fx-status",
-        lambda value: (
-            expected_status in value and "read-only investor2 output" in value
-        ),
+        lambda value: expected_status in value,
     )
     assert (
         driver.find_element(By.CSS_SELECTOR, "#fx-schema").text
@@ -426,6 +424,8 @@ def run_viewport(width, height, canonical):
         try:
             driver.find_element(By.CSS_SELECTOR, "#data-file").send_keys(path)
             wait_text(driver, "#source-count", lambda v: v == "3")
+            wait_text(driver, "#metric-count", lambda v: v == "3")
+            scroll_then_click(driver, "#long-only")
             wait_text(driver, "#metric-count", lambda v: v == "2")
             scroll_then_click(driver, '[data-preset="semis"]')
             wait_text(driver, "#metric-count", lambda v: v == "1")

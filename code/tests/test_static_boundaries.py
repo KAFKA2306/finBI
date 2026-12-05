@@ -25,7 +25,6 @@ class StaticBoundaryTests(unittest.TestCase):
                 "fx.css",
                 "fx.js",
                 "index.html",
-                "question-router.js",
                 "screener-core.mjs",
                 "screener.css",
                 "screener.html",
@@ -62,7 +61,6 @@ class StaticBoundaryTests(unittest.TestCase):
                 CODE_DIR / "static_bi.py",
                 WEB_DIR / "app.js",
                 WEB_DIR / "fx.js",
-                WEB_DIR / "question-router.js",
                 WEB_DIR / "worker.mjs",
                 WEB_DIR / "screener-core.mjs",
                 WEB_DIR / "screener.js",
@@ -81,7 +79,7 @@ class StaticBoundaryTests(unittest.TestCase):
     def test_public_modules_do_not_embed_private_financial_data(self) -> None:
         source = "\n".join(
             (WEB_DIR / name).read_text(encoding="utf-8")
-            for name in ("question-router.js", "fx.js")
+            for name in ("app.js", "fx.js")
         )
         for forbidden in (
             "account_number",

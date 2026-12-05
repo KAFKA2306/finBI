@@ -9,8 +9,10 @@
 <script defer src="./vendor/purify.min.js"></script>
 <script defer src="./statements.js"></script>
 </head><body><main class="shell">
-<header class="appbar"><div class="brand"><strong>finBI</strong></div><nav class="appnav" aria-label="分析画面"><a href="./index.html">ホーム</a><a href="./statements.html" aria-current="page">財務3表</a></nav></header>
+<header class="appbar"><div class="brand"><strong>finBI</strong></div><nav class="appnav" aria-label="分析画面"><a href="./screener.html">ETF比較</a><a href="./statements.html" aria-current="page">財務3表</a><a href="./index.html#rates-desk">米国債</a><a href="./index.html#fx-desk">米ドル比率</a></nav></header>
 <section class="card decision-card statement-input"><h1>財務3表</h1>
+<p>企業・対象期間・連結範囲・会計基準・単位を「｜」区切りで記載し、PL・BS・CFの順に当期・比較期の表を入力します。入力はブラウザ内で処理します。</p>
+<details><summary>入力仕様</summary><p>各項目名の末尾に <code>&lt;!-- fin:role=役割 --&gt;</code> を記載してください。PL: revenue, component, subtotal, profit。BS: assets, liabilities, equity, mezzanine。CF: opening, operating, investing, financing, other, closing。内訳は detail。期間はISO形式、金額は整数、欠損は「—」。出典は各表に記載してください。</p></details>
 <label for="statement-file">Markdownファイル</label><input type="file" id="statement-file" accept=".md,.markdown,text/markdown,text/plain">
 <label for="statement-input">財務諸表（Markdown）</label><textarea id="statement-input" rows="6"></textarea>
 <button type="button" id="statement-show">財務3表・3図を表示</button>

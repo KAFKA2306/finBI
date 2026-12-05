@@ -91,8 +91,9 @@ function mount(){
     if(!m)continue;
     if(!unit)throw Error("単位・会計範囲を含む対象情報がありません");
     const heading=document.createElement("h3");heading.textContent=m.title;
+    const period=document.createElement("p");period.textContent=(m.type==="BS"?m.periods[1]+" / "+m.periods[0]:m.periods[0])+"｜"+unit;
     const chart=document.createElement("div");chart.className="statement-chart";chart.setAttribute("aria-label",m.title);
-    section.append(heading,chart);jobs.set(chart,{m,unit});count++;
+    section.append(heading,period,chart);jobs.set(chart,{m,unit});count++;
     if(observer)observer.observe(chart);else void show(chart);
    }catch(e){errors++;const msg=document.createElement("p");msg.textContent="図を生成できません: "+e.message;section.append(msg);}
   }
