@@ -4,7 +4,7 @@ https://kafka2306.github.io/finBI/
 
 [![Static Python BI](https://github.com/KAFKA2306/finBI/actions/workflows/static-bi.yml/badge.svg)](https://github.com/KAFKA2306/finBI/actions/workflows/static-bi.yml)
 
-finBIは金融判断に必要な正準データ・正準analytics outputを、比較可能なBIとして表示するrepositoryです。Issue tracker、research engine、取引engine、第二の計算authorityにはしません。
+金融判断に必要な情報を、同じ基準で比較し、根拠までたどれる形で提供します。[MISSION](MISSION.md) を目的の正本とします。
 
 ```text
 canonical data / analytics
