@@ -16,7 +16,7 @@ function filterState() {return {
 };}
 function categoryOptions() {
   const control=$('sector'); const old=control.value;
-  control.replaceChildren(new Option('すべての分野',''));
+  control.replaceChildren(new Option('すべての分類',''));
   [...new Set(state.source.map(x=>x.sector))].sort((a,b)=>a.localeCompare(b,'ja')).forEach(v=>control.add(new Option(v,v)));
   if([...control.options].some(o=>o.value===old)) control.value=old;
 }
@@ -44,20 +44,20 @@ function applyPreset(key) {
 function renderSummary() {
   if (!state.source.length) {
     for (const id of ['metric-count','metric-fee','metric-decliners','metric-sectors']) $(id).textContent='—';
-    $('metric-count-sub').textContent='データを選択してください';
-    $('metric-decliners-sub').textContent='値動きのある行のみ';return;
+    $('metric-count-sub').textContent='CSV未読み込み';
+    $('metric-decliners-sub').textContent='騰落率取得済み銘柄のみ';return;
   }
   const s=metrics(state.visible);
   $('metric-count').textContent=s.count.toLocaleString('ja-JP');
-  $('metric-count-sub').textContent=`全${state.source.length.toLocaleString('ja-JP')}件から抽出`;
+  $('metric-count-sub').textContent=`全${state.source.length.toLocaleString('ja-JP')}銘柄中`;
   $('metric-fee').textContent=s.medianFee===null?'—':`${number(s.medianFee)}%`;
   $('metric-decliners').textContent=s.decliners===null?'—':`${s.decliners}件`;
-  $('metric-decliners-sub').textContent=`観測あり ${s.observationCount}件中`;
+  $('metric-decliners-sub').textContent=`騰落率取得済み ${s.observationCount}銘柄中`;
   $('metric-sectors').textContent=String(s.sectorCount);
 }
 function drawSectors() {
   const target=$('sector-chart');target.replaceChildren();
-  if(!state.visible.length) {target.textContent='条件に合うデータがありません。';return;}
+  if(!state.visible.length) {target.textContent='該当銘柄なし';return;}
   const counts=new Map(); for(const r of state.visible) counts.set(r.sector,(counts.get(r.sector)||0)+1);
   const sorted=[...counts].sort((a,b)=>b[1]-a[1]||a[0].localeCompare(b[0],'ja')).slice(0,8);
   const maximum=sorted[0][1];
@@ -72,7 +72,7 @@ function drawSectors() {
 function drawScatter() {
   const el=$('fee-chart');el.replaceChildren(svg('title',{},'経費率と1か月騰落率'));
   const values=state.visible.filter(r=>r.fee!==null&&r.m1!==null);
-  if(!values.length) {el.append(svg('text',{x:20,y:100,fill:'currentColor','font-size':13},'描画できる数値がありません。'));return;}
+  if(!values.length) {el.append(svg('text',{x:20,y:100,fill:'currentColor','font-size':13},'該当データなし'));return;}
   const sample=values.length<=500?values:values.filter((_,i)=>i % Math.ceil(values.length/500)===0);
   const W=480,H=210, p={left:48,right:20,top:18,bottom:28};
   const loX=0,hiX=Math.max(...values.map(x=>x.fee),.1);
@@ -92,9 +92,9 @@ function drawScatter() {
   }
   for(const r of sample) {
     const dot=svg('circle',{cx:xx(r.fee),cy:yy(r.m1),r:3,fill:r.m1<0?'var(--k-color-danger)':'var(--k-color-primary)',opacity:.65});
-    dot.append(svg('title',{},`${r.ticker}｜経費率 ${number(r.fee)}%｜1か月 ${number(r.m1)}%`));el.append(dot);
+    dot.append(svg('title',{},`${r.ticker}｜経費率 ${number(r.fee)}%｜1か月騰落率 ${number(r.m1)}%`));el.append(dot);
   }
-  el.setAttribute('aria-label',`費用と値動きの散布図。対象${values.length}件、描画${sample.length}点。`);
+  el.setAttribute('aria-label',`経費率・1か月騰落率の散布図。対象${values.length}件、描画${sample.length}点。`);
 }
 function td(value, cls) {return text('td',value,cls);}
 function tableRow(r) {
@@ -102,7 +102,7 @@ function tableRow(r) {
   const check=td('','check-cell'); const input=document.createElement('input');
   input.type='checkbox'; input.checked=state.selected.has(r.ticker); input.setAttribute('aria-label',`${r.ticker}を比較に追加`);
   input.addEventListener('change',()=>{
-    if(input.checked && state.selected.size>=4) {input.checked=false;message('比較できるのは最大4銘柄です。',true);return;}
+    if(input.checked && state.selected.size>=4) {input.checked=false;message('比較対象は最大4銘柄です。',true);return;}
     if(input.checked)state.selected.add(r.ticker);else state.selected.delete(r.ticker);
     renderCompare();
   });check.append(input);tr.append(check);
@@ -115,19 +115,19 @@ function tableRow(r) {
 }
 function renderTable() {
   const target=$('table-body');target.replaceChildren();
-  if(!state.source.length || !state.visible.length){ const tr=document.createElement('tr');const empty=td(state.source.length?'条件に合うETFがありません。':'CSVを読み込むと、ここに候補が表示されます。','table-empty');empty.colSpan=8;tr.append(empty);target.append(tr); }
+  if(!state.source.length || !state.visible.length){ const tr=document.createElement('tr');const empty=td(state.source.length?'該当銘柄なし':'CSV未読み込み','table-empty');empty.colSpan=8;tr.append(empty);target.append(tr); }
   else {const fragment=document.createDocumentFragment();state.visible.slice(0,200).forEach(r=>fragment.append(tableRow(r)));target.append(fragment);}
-  $('table-status').textContent=state.source.length?`${state.visible.length.toLocaleString('ja-JP')}件該当・画面は先頭${Math.min(state.visible.length,200)}件`: 'データがありません。';
+  $('table-status').textContent=state.source.length?`${state.visible.length.toLocaleString('ja-JP')}銘柄該当・表示 ${Math.min(state.visible.length,200)}銘柄`: 'CSV未読み込み';
   $('export').disabled=!state.visible.length;
 }
 function renderCompare() {
   const target=$('compare-grid');target.replaceChildren();
   const chosen=[...state.selected].map(t=>state.source.find(r=>r.ticker===t)).filter(Boolean);
-  $('compare-help').textContent=chosen.length?`${chosen.length} / 4銘柄選択中。提供数値を並べています。`:'表の左側で、最大4銘柄を選べます。';
+  $('compare-help').textContent=chosen.length?`${chosen.length} / 4銘柄選択中`:'検索結果から最大4銘柄を選択。';
   for(const r of chosen){
     const tile=text('div','','compare-tile');tile.append(text('h3',r.ticker));
     const dl=document.createElement('dl');
-    for(const [label,value] of [['分野',r.sector],['経費率',r.fee===null?'—':number(r.fee)+'%'],['規模',number(r.size,0)],['1か月',r.m1===null?'—':number(r.m1)+'%'],['1年',r.y1===null?'—':number(r.y1)+'%'],['PER参考',number(r.pe)]]){
+    for(const [label,value] of [['分類',r.sector],['経費率',r.fee===null?'—':number(r.fee)+'%'],['参考規模（百万USD）',number(r.size,0)],['1か月騰落率',r.m1===null?'—':number(r.m1)+'%'],['1年騰落率',r.y1===null?'—':number(r.y1)+'%'],['PER（参考値）',number(r.pe)]]){
       const row=document.createElement('div');row.append(text('dt',label),text('dd',value));dl.append(row);
     }
     tile.append(dl); target.append(tile);
@@ -148,8 +148,8 @@ async function loadFile(file) {
     $('as-of-label').textContent=parsed.date;
     $('source-count').textContent=parsed.rows.length.toLocaleString('ja-JP');
     categoryOptions();resetFilters(false);render();
-    message(`${parsed.rows.length.toLocaleString('ja-JP')}件を読み込みました。${parsed.skipped.length?`重複ティッカー ${parsed.skipped.length}件を除外。`:''} 絞り込みと比較ができます。`);
-  }catch(error){message(`読み込み不可: ${error.message}`,true);}
+    message(`${parsed.rows.length.toLocaleString('ja-JP')}銘柄を読み込みました。${parsed.skipped.length?`重複ティッカー ${parsed.skipped.length}件を除外。`:''}`);
+  }catch(error){message(`読み込みエラー: ${error.message}`,true);}
 }
 function exportCsv(filename, rows) {
   const value=csvOutput(rows);
