@@ -1,7 +1,7 @@
 const CATALOG_URL = "./data/questions/catalog.v1.json";
 const PUBLIC_VIEWS = new Map([
-  ["rates.bonds", { href: "#rates-desk", label: "米国債の保存データを比較", state: "保存データ" }],
-  ["fx.carry_leverage", { href: "#fx-desk", label: "米ドル比率の検証状況を確認", state: "上流の検証状況" }],
+  ["rates.bonds", { href: "#rates-desk", label: "米国債利回り", state: "保存データ" }],
+  ["fx.carry_leverage", { href: "#fx-desk", label: "米ドルエクスポージャー", state: "データ検証状況" }],
 ]);
 
 const input = document.querySelector("#question-query");
@@ -57,10 +57,10 @@ function createResult(recipe, rank) {
   title.textContent = `${rank}. ${recipe.intent}`;
 
   const needs = document.createElement("p");
-  needs.textContent = `見るべきデータ: ${recipe.required_inputs.join(" / ")}`;
+  needs.textContent = `入力データ： ${recipe.required_inputs.join(" / ")}`;
 
   const output = document.createElement("p");
-  output.textContent = `BI指標: ${recipe.calculation.join(" / ")} · Risk: ${recipe.risk_output.join(" / ")}`;
+  output.textContent = `算定指標： ${recipe.calculation.join(" / ")} · リスク指標： ${recipe.risk_output.join(" / ")}`;
 
   article.append(top, title, needs, output);
 
@@ -73,13 +73,13 @@ function createResult(recipe, rank) {
 
 function routeQuestion() {
   if (!recipesById.size || !routes.length) {
-    results.textContent = "BIカタログをまだ読み込めていません。";
+    results.textContent = "分析項目未読み込み";
     return;
   }
 
   const query = input.value.trim();
   if (!query) {
-    results.textContent = "金融の論点を入力してください。";
+    results.textContent = "検索語を入力してください。";
     return;
   }
 
@@ -126,7 +126,7 @@ async function initQuestionRouter() {
     routes = catalog.routes.filter((route) => PUBLIC_VIEWS.has(route.question_id));
     results.textContent = "米国債利回りか米ドル比率を入力してください。";
   } catch (error) {
-    results.textContent = `BIカタログを読み込めません: ${error.message}`;
+    results.textContent = `分析項目の読み込みエラー: ${error.message}`;
   }
 }
 
